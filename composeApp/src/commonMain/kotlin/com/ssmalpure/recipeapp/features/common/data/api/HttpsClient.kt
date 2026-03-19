@@ -1,4 +1,4 @@
-package com.ssmalpure.recipeapp.api
+package com.ssmalpure.recipeapp.features.data.api
 
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation

@@ -8,7 +8,8 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     //alias(libs.plugins.composeHotReload)
-    id("app.cash.sqldelight") version "2.3.1"
+    //id("app.cash.sqldelight") version "2.3.1"
+    alias(libs.plugins.sqldelight)
     kotlin("plugin.serialization") version "2.3.10"
 }
 
@@ -102,11 +103,11 @@ kotlin {
             implementation(libs.ktor.client.js)
 
             //SQLDelight
-            implementation(libs.worker.driver)
-            implementation(devNpm("copy-webpack-plugin", "9.1.0"))
+            //implementation("app.cash.sqldelight:sqljs-driver:2.0.2")
+            implementation(libs.web.worker.driver)
+            implementation(npm("sql.js", "1.12.0"))
             implementation(npm("@cashapp/sqldelight-sqljs-worker", "2.0.2"))
-            implementation(npm("sql.js", "1.8.0"))
-
+            implementation(devNpm("copy-webpack-plugin", "9.1.0"))
             implementation(npm("@js-joda/timezone", "2.22.0"))
         }
 
